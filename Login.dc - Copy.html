@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InsureAI — Log in</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4EE;
+  --ink:#0F1B2D;
+  --muted:#4A5568;
+  --accent:#0E6B5C;
+  --accent-hover:#0A4F44;
+  --accent-on-dark:#6FD3BF;
+  --card:#FFFFFF;
+  --line-strong:#B9B3A3;
+  --text-on-dark:#E9E6DD;
+  --muted-on-dark:#AEB8C7;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+*{box-sizing:border-box}
+a{color:var(--accent)}a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;letter-spacing:-.01em;line-height:1.12}
+p{margin:0}
+.g{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.l{background:var(--ink);color:var(--text-on-dark);padding:56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.r{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 24px}
+.fc{width:100%;max-width:440px}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:Fraunces,Georgia,serif;font-size:24px;font-weight:600;color:#fff;text-decoration:none}
+.eb{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:12px}
+label{display:block;font-size:14px;font-weight:600;margin-top:20px}
+input{display:block;width:100%;min-height:48px;margin-top:6px;padding:0 14px;border:1px solid var(--line-strong);border-radius:10px;font:400 16px Inter,sans-serif;color:var(--ink);background:var(--card)}
+input:focus{border-color:var(--accent)}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:48px;margin-top:28px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--accent-hover)}
+.alt{margin-top:24px;font-size:15px;color:var(--muted)}
+.role{border-top:1px solid #3A4A63;padding:14px 0;display:flex;gap:16px;font-size:15px}
+.role b{min-width:112px;color:var(--accent-on-dark);font-weight:600}
+.role span{color:#C6CEDB}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (max-width:900px){.g{grid-template-columns:1fr;min-height:0}.l{padding:32px 24px}.r{padding:40px 24px}}
+</style>
+</head>
+<body>
+<div class="g">
+  <div class="l">
+    <div>
+      <a href="./index.html" class="brand">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6FD3BF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>InsureAI
+      </a>
+
+      <h2 style="font-size:clamp(32px,4vw,46px);color:#fff;margin-top:24px;max-width:460px">One sign-in. The right dashboard.</h2>
+      <div style="margin-top:32px;max-width:480px">
+        <div class="role"><b>Applicant</b><span>Submit documents and track your application.</span></div>
+        <div class="role"><b>Underwriter</b><span>Review flagged cases and make the call.</span></div>
+        <div class="role" style="border-bottom:1px solid #3A4A63"><b>Admin</b><span>Manage underwriter accounts.</span></div>
+      </div>
+      <p style="color:var(--muted-on-dark);font-size:15px;margin-top:16px">Sign in once. We’ll take you to the dashboard for your role.</p>
+    </div>
+    <p style="color:var(--muted-on-dark);font-size:13px">InsureAI is a proposed software solution. It is not an insurance company.</p>
+  </div>
+  <div class="r">
+    <form class="fc" action="#" method="post" novalidate>
+      <p class="eb">Log in</p>
+      <h1 style="font-size:clamp(32px,4vw,40px)">Welcome back</h1>
+      <p style="color:var(--muted);margin-top:10px">Use the email and password you registered with.</p>
+      <label for="em">Email</label>
+      <input id="em" name="email" type="email" autocomplete="email" placeholder="you@company.com" required>
+      <label for="pw">Password</label>
+      <input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+      <button type="submit" class="btn">Log in</button>
+      <p class="alt">New here? <a href="./register.html">Create an account</a></p>
+      <p class="alt" style="margin-top:8px"><a href="./index.html">Back to home</a></p>
+    </form>
+  </div>
+</div>
+</body>
+</html>
