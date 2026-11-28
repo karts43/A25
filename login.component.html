@@ -1,0 +1,113 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+  <!-- Left Ink Navy Brand Panel -->
+  <div class="bg-[var(--ink)] text-[var(--text-on-dark)] p-8 lg:p-14 flex flex-col justify-between gap-10">
+    <div>
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-2.5 font-display text-2xl font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-[var(--accent-on-dark)] focus-visible:outline-offset-2"
+      >
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#6FD3BF"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        <span>InsureAI</span>
+      </a>
+
+      <h2 class="font-display font-semibold text-[clamp(32px,4vw,46px)] leading-[1.12] tracking-[-0.01em] text-white mt-6 max-w-[460px]">
+        One sign-in. The right dashboard.
+      </h2>
+
+      <div class="mt-8 max-w-[480px]">
+        <div class="border-t border-[#3A4A63] py-3.5 flex gap-4 text-[15px]">
+          <b class="min-w-[112px] text-[var(--accent-on-dark)] font-semibold">Applicant</b>
+          <span class="text-[#C6CEDB]">Submit documents and track your application.</span>
+        </div>
+        <div class="border-t border-[#3A4A63] py-3.5 flex gap-4 text-[15px]">
+          <b class="min-w-[112px] text-[var(--accent-on-dark)] font-semibold">Underwriter</b>
+          <span class="text-[#C6CEDB]">Review flagged cases and make the call.</span>
+        </div>
+        <div class="border-t border-b border-[#3A4A63] py-3.5 flex gap-4 text-[15px]">
+          <b class="min-w-[112px] text-[var(--accent-on-dark)] font-semibold">Admin</b>
+          <span class="text-[#C6CEDB]">Manage underwriter accounts.</span>
+        </div>
+      </div>
+
+      <p class="text-[var(--muted-on-dark)] text-[15px] mt-4">
+        Sign in once. We’ll take you to the dashboard for your role.
+      </p>
+    </div>
+
+    <p class="text-[var(--muted-on-dark)] text-[13px]">
+      InsureAI is a proposed software solution. It is not an insurance company.
+    </p>
+  </div>
+
+  <!-- Right Login Form -->
+  <div class="flex flex-col items-center justify-center py-10 px-6 lg:p-14">
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="w-full max-w-[440px]" novalidate>
+      <p class="text-[13px] tracking-[0.12em] uppercase text-[var(--accent)] font-semibold mb-3">
+        Log in
+      </p>
+      <h1 class="font-display font-semibold text-[clamp(32px,4vw,40px)] leading-[1.12] tracking-[-0.01em]">
+        Welcome back
+      </h1>
+      <p class="text-[var(--muted)] mt-2.5">
+        Use the email and password you registered with.
+      </p>
+
+      @if (errorMessage()) {
+        <div role="alert" class="mt-4 rounded-[10px] bg-[var(--warn-bg)] text-[var(--warn-text)] px-4 py-3 text-sm">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <label for="em" class="block text-sm font-semibold mt-5">Email</label>
+      <input
+        id="em"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="you@company.com"
+        class="auth-input"
+      />
+      @if (loginForm.controls.email.touched && loginForm.controls.email.invalid) {
+        <p class="text-xs text-[#8A3F04] mt-1">Please enter a valid email address.</p>
+      }
+
+      <label for="pw" class="block text-sm font-semibold mt-5">Password</label>
+      <input
+        id="pw"
+        type="password"
+        formControlName="password"
+        autocomplete="current-password"
+        placeholder="Your password"
+        class="auth-input"
+      />
+      @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+        <p class="text-xs text-[#8A3F04] mt-1">Password is required.</p>
+      }
+
+      <button type="submit" [disabled]="loading()" class="auth-btn">
+        {{ loading() ? 'Signing in...' : 'Log in' }}
+      </button>
+
+      <p class="mt-6 text-[15px] text-[var(--muted)]">
+        New here?
+        <a routerLink="/register" class="auth-link font-medium">Create an account</a>
+      </p>
+      <p class="mt-2 text-[15px] text-[var(--muted)]">
+        <a routerLink="/" class="auth-link font-medium">Back to home</a>
+      </p>
+    </form>
+  </div>
+</div>

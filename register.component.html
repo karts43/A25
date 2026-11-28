@@ -1,0 +1,123 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+  <!-- Left Ink Navy Brand Panel -->
+  <div class="bg-[var(--ink)] text-[var(--text-on-dark)] p-8 lg:p-14 flex flex-col justify-between gap-10">
+    <div>
+      <a
+        routerLink="/"
+        class="inline-flex items-center gap-2.5 font-display text-2xl font-semibold text-white no-underline focus-visible:outline-2 focus-visible:outline-[var(--accent-on-dark)] focus-visible:outline-offset-2"
+      >
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="#6FD3BF"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"></path>
+          <path d="M9 12l2 2 4-4"></path>
+        </svg>
+        <span>InsureAI</span>
+      </a>
+
+      <h2 class="font-display font-semibold text-[clamp(32px,4vw,46px)] leading-[1.12] tracking-[-0.01em] text-white mt-6 max-w-[460px]">
+        Start as an applicant.
+      </h2>
+      <p class="text-[#C6CEDB] text-[17px] mt-4 max-w-[460px]">
+        Every new account begins as an Applicant. Underwriter accounts are created by an administrator.
+      </p>
+
+      <div class="mt-8 max-w-[480px]">
+        <div class="border-t border-[#3A4A63] py-3.5 flex gap-4 text-[15px]">
+          <b class="min-w-8 text-[var(--accent-on-dark)] font-display text-[22px] font-normal leading-tight">1</b>
+          <span class="text-[#C6CEDB]">Create your account.</span>
+        </div>
+        <div class="border-t border-[#3A4A63] py-3.5 flex gap-4 text-[15px]">
+          <b class="min-w-8 text-[var(--accent-on-dark)] font-display text-[22px] font-normal leading-tight">2</b>
+          <span class="text-[#C6CEDB]">Log in to your applicant dashboard.</span>
+        </div>
+        <div class="border-t border-b border-[#3A4A63] py-3.5 flex gap-4 text-[15px]">
+          <b class="min-w-8 text-[var(--accent-on-dark)] font-display text-[22px] font-normal leading-tight">3</b>
+          <span class="text-[#C6CEDB]">Enter your details and upload your documents.</span>
+        </div>
+      </div>
+    </div>
+
+    <p class="text-[var(--muted-on-dark)] text-[13px]">
+      InsureAI is a proposed software solution. It is not an insurance company.
+    </p>
+  </div>
+
+  <!-- Right Registration Form -->
+  <div class="flex flex-col items-center justify-center py-10 px-6 lg:p-14">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="w-full max-w-[440px]" novalidate>
+      <p class="text-[13px] tracking-[0.12em] uppercase text-[var(--accent)] font-semibold mb-3">
+        Register
+      </p>
+      <h1 class="font-display font-semibold text-[clamp(32px,4vw,40px)] leading-[1.12] tracking-[-0.01em]">
+        Create your account
+      </h1>
+      <p class="text-[var(--muted)] mt-2.5">
+        It takes less than a minute. New accounts register as Applicant by default.
+      </p>
+
+      @if (errorMessage()) {
+        <div role="alert" class="mt-4 rounded-[10px] bg-[var(--warn-bg)] text-[var(--warn-text)] px-4 py-3 text-sm">
+          {{ errorMessage() }}
+        </div>
+      }
+
+      <label for="fn" class="block text-sm font-semibold mt-5">Full name</label>
+      <input
+        id="fn"
+        type="text"
+        formControlName="fullName"
+        autocomplete="name"
+        placeholder="Your full name"
+        class="auth-input"
+      />
+      @if (registerForm.controls.fullName.touched && registerForm.controls.fullName.invalid) {
+        <p class="text-xs text-[#8A3F04] mt-1">Please enter your full name.</p>
+      }
+
+      <label for="em" class="block text-sm font-semibold mt-5">Email</label>
+      <input
+        id="em"
+        type="email"
+        formControlName="email"
+        autocomplete="email"
+        placeholder="you@company.com"
+        class="auth-input"
+      />
+      @if (registerForm.controls.email.touched && registerForm.controls.email.invalid) {
+        <p class="text-xs text-[#8A3F04] mt-1">Please enter a valid email address.</p>
+      }
+
+      <label for="pw" class="block text-sm font-semibold mt-5">Password</label>
+      <input
+        id="pw"
+        type="password"
+        formControlName="password"
+        autocomplete="new-password"
+        placeholder="Create a password"
+        class="auth-input"
+      />
+      <p class="text-[13px] text-[var(--muted)] mt-1.5">Use at least 8 characters.</p>
+
+      <button type="submit" [disabled]="loading()" class="auth-btn">
+        {{ loading() ? 'Creating account...' : 'Create account' }}
+      </button>
+
+      <p class="mt-6 text-[15px] text-[var(--muted)]">
+        Already registered?
+        <a routerLink="/login" class="auth-link font-medium">Log in</a>
+      </p>
+      <p class="mt-2 text-[15px] text-[var(--muted)]">
+        <a routerLink="/" class="auth-link font-medium">Back to home</a>
+      </p>
+    </form>
+  </div>
+</div>
